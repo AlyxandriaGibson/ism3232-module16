@@ -15,18 +15,18 @@ def test_create_tables_twice_adds_no_duplicate_rows(tmp_path):
     assert len(database.all_orders(db_file)) == first_count
 
 
-def test_find_order_needs_exact_id(tmp_path):
+def test_find_order_needs_the_exact_id(tmp_path):
     db_file = make_db(tmp_path)
     assert database.find_order(db_file, "b400") is None
     assert database.find_order(db_file, "B400 ") is None
 
 
-def test_sql_in_an_orderid_is_just_text(tmp_path):
+def test_sql_in_an_order_id_is_just_text(tmp_path):
     db_file = make_db(tmp_path)
     assert database.find_order(db_file, "B400' OR '1'='1") is None
 
 
-def test_change_requests_gets_numbers_and_wait(tmp_path):
+def test_change_requests_get_numbers_and_wait(tmp_path):
     db_file = make_db(tmp_path)
     number = database.add_change_request(db_file, "B401", "cancelled")
     assert number == 1
