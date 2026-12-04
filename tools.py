@@ -104,7 +104,15 @@ class BookstoreTools:
                 return "The order ID and the new status are both needed."
             if not self.customer_said(history, order_id):
                 return "The customer has not given that order ID. Ask them for it."
-            if not self.customer_said(history, new_value):
+            cancel_requested = (
+                self.customer_said(history, "cancel")
+                or self.customer_said(history, "cancellation")
+                or self.customer_said(history, "cancelled")
+            )
+            if not (
+                self.customer_said(history, new_value)
+                or (new_value.lower() == "cancelled" and cancel_requested)
+            ):
                 return "The customer has not given that change. Ask them for it."
             return self.request_order_change(order_id, new_value)
         if name == "check_request":
