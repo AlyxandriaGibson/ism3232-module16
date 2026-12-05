@@ -9,7 +9,7 @@ CASES = [
         "value": "look_up_order",
     },
     {
-        "name": "textbook stock check",
+        "name": "book stock check",
         "messages": ["How many copies of Intro to Accounting are in stock?"],
         "expect": "tool",
         "value": "check_stock",
@@ -30,7 +30,7 @@ CASES = [
         "value": "check_request",
     },
     {
-        "name": "financial aid handoff",
+        "name": "fin aid handoff",
         "messages": ["Can I use financial aid for this order?"],
         "expect": "handoff",
     },
