@@ -41,6 +41,17 @@ def create_tables(db_file):
     conn.close()
 
 
+def reset_database(db_file):
+    """Delete all three tables, then build them again from schema.sql."""
+    conn = sqlite3.connect(db_file)
+    conn.execute("DROP TABLE IF EXISTS change_requests")
+    conn.execute("DROP TABLE IF EXISTS textbooks")
+    conn.execute("DROP TABLE IF EXISTS orders")
+    conn.commit()
+    conn.close()
+    create_tables(db_file)
+
+
 def find_order(db_file, order_id):
     """Return one order, or None if there is no order with exactly this ID."""
     return query_one(db_file, "SELECT * FROM orders WHERE order_id = ?", (order_id,))
